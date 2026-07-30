@@ -13,6 +13,7 @@ import { SplashScreen } from './src/screens/SplashScreen';
 import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { LobbyScreen } from './src/screens/LobbyScreen';
+import { StorySelectionScreen } from './src/screens/StorySelectionScreen';
 import { StoryIntroScreen } from './src/screens/StoryIntroScreen';
 import { RoleRevealScreen } from './src/screens/RoleRevealScreen';
 import { ClueScreen } from './src/screens/ClueScreen';
@@ -22,6 +23,9 @@ import { VotingScreen } from './src/screens/VotingScreen';
 import { OutcomeScreen } from './src/screens/OutcomeScreen';
 import { TruthReplayScreen } from './src/screens/TruthReplayScreen';
 import { ScoreboardScreen } from './src/screens/ScoreboardScreen';
+import { AchievementsScreen } from './src/screens/AchievementsScreen';
+import { LeaderboardScreen } from './src/screens/LeaderboardScreen';
+import { MapSelectionScreen } from './src/screens/MapSelectionScreen';
 
 const Stack = createStackNavigator();
 
@@ -42,7 +46,9 @@ const gameStateToScreen: Record<string, string> = {
 
 export default function App() {
   const { gameState, loadSavedData } = useGameStore();
-  const [appState, setAppState] = useState<'SPLASH' | 'ONBOARDING' | 'HOME' | 'GAME'>('SPLASH');
+  const [appState, setAppState] = useState<'SPLASH' | 'ONBOARDING' | 'HOME' | 'ACHIEVEMENTS' | 'LEADERBOARD' | 'GAME'>('SPLASH');
+  const [showStorySelection, setShowStorySelection] = useState(false);
+  const [showMapSelection, setShowMapSelection] = useState(false);
 
   const bootstrap = useCallback(async () => {
     try {
@@ -95,7 +101,45 @@ export default function App() {
     }
 
     if (appState === 'HOME') {
-      return <HomeScreen onStartNewGame={() => setAppState('GAME')} />;
+      return (
+        <HomeScreen 
+          onStartNewGame={() => setShowStorySelection(true)}
+          onShowAchievements={() => setAppState('ACHIEVEMENTS')}
+          onShowLeaderboard={() => setAppState('LEADERBOARD')}
+        />
+      );
+    }
+
+    if (appState === 'ACHIEVEMENTS') {
+      return <AchievementsScreen onBack={() => setAppState('HOME')} />;
+    }
+
+    if (appState === 'LEADERBOARD') {
+      return <LeaderboardScreen onBack={() => setAppState('HOME')} />;
+    }
+
+    if (showMapSelection && appState === 'HOME') {
+      return (
+        <MapSelectionScreen 
+          onSelectMap={() => {
+            setShowMapSelection(false);
+            setAppState('GAME');
+          }}
+          onBack={() => setShowMapSelection(false)}
+        />
+      );
+    }
+
+    if (showStorySelection && appState === 'HOME') {
+      return (
+        <StorySelectionScreen 
+          onSelectStory={() => {
+            setShowStorySelection(false);
+            setShowMapSelection(true);
+          }}
+          onBack={() => setShowStorySelection(false)}
+        />
+      );
     }
 
     const currentScreen = gameStateToScreen[gameState] || 'Lobby';

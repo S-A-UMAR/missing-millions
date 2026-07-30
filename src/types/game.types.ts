@@ -24,7 +24,18 @@ export type GameMode =
   | 'HARDCORE_DETECTIVE'
   | 'CUSTOM';
 
-export type Role = 'THIEF' | 'DETECTIVE' | 'WITNESS' | 'INNOCENT' | 'MASTERMIND';
+export type Role =
+  | 'THIEF'
+  | 'DETECTIVE'
+  | 'WITNESS'
+  | 'INNOCENT'
+  | 'MASTERMIND'
+  | 'INFORMANT'
+  | 'DECOY'
+  | 'GUARDIAN'
+  | 'PROFILER'
+  | 'BOUNTY_HUNTER'
+  | 'MOLE';
 
 export type ThiefAction =
   | 'STEAL'
@@ -86,6 +97,7 @@ export interface GameSettings {
   complexity: 'SIMPLE' | 'ADVANCED';
   themeMode?: 'light' | 'dark';
   selectedGameMode: GameMode;
+  selectedMap?: string; // e.g., 'luxury_penthouse', 'casino'
   // Custom mode options
   numThieves?: number;
   allowRecruitment?: boolean;

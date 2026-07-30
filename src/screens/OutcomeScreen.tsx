@@ -2,6 +2,8 @@ import React, { useRef, useEffect } from 'react';
 import { StyleSheet, Text, View, ScrollView, Animated } from 'react-native';
 import Svg, { Circle, Path, Line } from 'react-native-svg';
 import { useGameStore } from '../store/useGameStore';
+import { usePlayerStatsStore } from '../store/usePlayerStatsStore';
+import { useGameAchievements } from '../hooks/useGameAchievements';
 import { ScreenWrapper } from '../components/ScreenWrapper';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -10,6 +12,8 @@ import { AppTheme } from '../styles/theme';
 
 export const OutcomeScreen: React.FC = () => {
   const { players, assignedRoles, votedOutPlayerId, thiefCaught, votes, nextFromOutcome } = useGameStore();
+  const { updateStats } = usePlayerStatsStore();
+  const { checkAndUnlockAchievements } = useGameAchievements();
   const { appTheme } = useAppTheme();
 
   const thiefId = Object.keys(assignedRoles).find((pid) => assignedRoles[pid] === 'THIEF') || '';
@@ -25,6 +29,34 @@ export const OutcomeScreen: React.FC = () => {
   const scaleAnim = useRef(new Animated.Value(0.5)).current;
 
   useEffect(() => {
+    // Track game outcome for each player
+    const thiefId = Object.keys(assignedRoles).find((pid) => assignedRoles[pid] === 'THIEF');
+    
+    players.forEach((player) => {
+      const role = assignedRoles[player.id];
+      let won = false;
+
+      if (thiefCaught && role === 'DETECTIVE') {
+        won = true;
+      } else if (!thiefCaught && role === 'THIEF') {
+        won = true;
+      } else if (thiefCaught && votedOutPlayerId === thiefId && votes[player.id] === thiefId) {
+        won = true;
+      }
+
+      updateStats(player.id, {
+        gamesPlayed: 1,
+        wins: won ? 1 : 0,
+        thiefWins: role === 'THIEF' && !thiefCaught ? 1 : 0,
+        detectedThieves: role === 'DETECTIVE' && thiefCaught ? 1 : 0,
+        correctGuesses: votes[player.id] === thiefId ? 1 : 0,
+      });
+    });
+
+    // Check achievements
+    checkAndUnlockAchievements();
+
+    // Play animations
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -38,7 +70,7 @@ export const OutcomeScreen: React.FC = () => {
         useNativeDriver: true,
       }),
     ]).start();
-  }, [fadeAnim, scaleAnim]);
+  }, [fadeAnim, scaleAnim, players, assignedRoles, thiefCaught, votedOutPlayerId, votes, updateStats, checkAndUnlockAchievements]);
 
   // Count how many players voted for each suspect
   const voteSummary: Record<string, number> = {};

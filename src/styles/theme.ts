@@ -1,4 +1,16 @@
-export type RoleThemeKey = 'THIEF' | 'DETECTIVE' | 'WITNESS' | 'INNOCENT' | 'LOBBY';
+export type RoleThemeKey =
+  | 'THIEF'
+  | 'DETECTIVE'
+  | 'WITNESS'
+  | 'INNOCENT'
+  | 'MASTERMIND'
+  | 'INFORMANT'
+  | 'DECOY'
+  | 'GUARDIAN'
+  | 'PROFILER'
+  | 'BOUNTY_HUNTER'
+  | 'MOLE'
+  | 'LOBBY';
 export type ThemeMode = 'light' | 'dark';
 
 export interface RoleColors {
@@ -63,6 +75,12 @@ export interface AppTheme {
       elevation: number;
     };
   };
+  shadows: {
+    sm: any;
+    md: any;
+    lg: any;
+    xl: any;
+  };
 }
 
 const sharedTokens = {
@@ -95,6 +113,36 @@ const sharedTokens = {
       shadowOpacity: 0.12,
       shadowRadius: 14,
       elevation: 6,
+    },
+  },
+  shadows: {
+    sm: {
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+      elevation: 2,
+    },
+    md: {
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.15,
+      shadowRadius: 8,
+      elevation: 4,
+    },
+    lg: {
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.2,
+      shadowRadius: 16,
+      elevation: 8,
+    },
+    xl: {
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 12 },
+      shadowOpacity: 0.25,
+      shadowRadius: 24,
+      elevation: 12,
     },
   },
 };
@@ -170,6 +218,104 @@ const lightRoles: Record<RoleThemeKey, RoleColors> = {
     divider: 'rgba(168,85,247,0.08)',
     statusBarStyle: 'dark-content',
   },
+  MASTERMIND: {
+    bg: '#fef3c7',
+    surface: '#ffffff',
+    primary: '#f59e0b',
+    highlight: '#ffffff',
+    bevel: '#fbbf24',
+    text: '#92400e',
+    textSecondary: '#d97706',
+    textMuted: '#ca8a04',
+    inputBg: '#fffbeb',
+    inputBorder: '#fbbf24',
+    divider: 'rgba(217,119,6,0.08)',
+    statusBarStyle: 'dark-content',
+  },
+  INFORMANT: {
+    bg: '#f5f3ff',
+    surface: '#ffffff',
+    primary: '#8b5cf6',
+    highlight: '#ffffff',
+    bevel: '#c4b5fd',
+    text: '#4c1d95',
+    textSecondary: '#7c3aed',
+    textMuted: '#a78bfa',
+    inputBg: '#faf5ff',
+    inputBorder: '#c4b5fd',
+    divider: 'rgba(124,58,237,0.08)',
+    statusBarStyle: 'dark-content',
+  },
+  DECOY: {
+    bg: '#fce7f3',
+    surface: '#ffffff',
+    primary: '#ec4899',
+    highlight: '#ffffff',
+    bevel: '#f472b6',
+    text: '#831843',
+    textSecondary: '#db2777',
+    textMuted: '#ec0856',
+    inputBg: '#fff5f8',
+    inputBorder: '#f472b6',
+    divider: 'rgba(236,72,153,0.08)',
+    statusBarStyle: 'dark-content',
+  },
+  GUARDIAN: {
+    bg: '#dbeafe',
+    surface: '#ffffff',
+    primary: '#3b82f6',
+    highlight: '#ffffff',
+    bevel: '#93c5fd',
+    text: '#1e3a8a',
+    textSecondary: '#1d4ed8',
+    textMuted: '#60a5fa',
+    inputBg: '#f0f9ff',
+    inputBorder: '#93c5fd',
+    divider: 'rgba(59,130,246,0.08)',
+    statusBarStyle: 'dark-content',
+  },
+  PROFILER: {
+    bg: '#ecfdf5',
+    surface: '#ffffff',
+    primary: '#10b981',
+    highlight: '#ffffff',
+    bevel: '#6ee7b7',
+    text: '#065f46',
+    textSecondary: '#059669',
+    textMuted: '#34d399',
+    inputBg: '#f0fdf4',
+    inputBorder: '#6ee7b7',
+    divider: 'rgba(16,185,129,0.08)',
+    statusBarStyle: 'dark-content',
+  },
+  BOUNTY_HUNTER: {
+    bg: '#fed7aa',
+    surface: '#ffffff',
+    primary: '#ff7f00',
+    highlight: '#ffffff',
+    bevel: '#fb923c',
+    text: '#7c2d12',
+    textSecondary: '#ea580c',
+    textMuted: '#f97316',
+    inputBg: '#ffedd5',
+    inputBorder: '#fb923c',
+    divider: 'rgba(249,115,22,0.08)',
+    statusBarStyle: 'dark-content',
+  },
+  MOLE: {
+    bg: '#fef2f2',
+    surface: '#ffffff',
+    primary: '#dc2626',
+    highlight: '#ffffff',
+    bevel: '#fca5a5',
+    text: '#7f1d1d',
+    textSecondary: '#b91c1c',
+    textMuted: '#ef4444',
+    inputBg: '#fef5f5',
+    inputBorder: '#fca5a5',
+    divider: 'rgba(220,38,38,0.08)',
+    statusBarStyle: 'dark-content',
+  },
 };
 
 const darkRoles: Record<RoleThemeKey, RoleColors> = {
@@ -243,6 +389,104 @@ const darkRoles: Record<RoleThemeKey, RoleColors> = {
     divider: 'rgba(192,132,252,0.08)',
     statusBarStyle: 'light-content',
   },
+  MASTERMIND: {
+    bg: '#1a1409',
+    surface: '#2a1f0a',
+    primary: '#f59e0b',
+    highlight: '#fbbf24',
+    bevel: '#92400e',
+    text: '#fef3c7',
+    textSecondary: '#fcd34d',
+    textMuted: '#ca8a04',
+    inputBg: 'rgba(245,158,11,0.06)',
+    inputBorder: '#3c2415',
+    divider: 'rgba(245,158,11,0.08)',
+    statusBarStyle: 'light-content',
+  },
+  INFORMANT: {
+    bg: '#14091a',
+    surface: '#1f0f36',
+    primary: '#8b5cf6',
+    highlight: '#a78bfa',
+    bevel: '#6d28d9',
+    text: '#ede9fe',
+    textSecondary: '#c4b5fd',
+    textMuted: '#7c3aed',
+    inputBg: 'rgba(139,92,246,0.06)',
+    inputBorder: '#2a1547',
+    divider: 'rgba(139,92,246,0.08)',
+    statusBarStyle: 'light-content',
+  },
+  DECOY: {
+    bg: '#1a090f',
+    surface: '#2a0f1f',
+    primary: '#ec4899',
+    highlight: '#f472b6',
+    bevel: '#831843',
+    text: '#fce7f3',
+    textSecondary: '#f472b6',
+    textMuted: '#db2777',
+    inputBg: 'rgba(236,72,153,0.06)',
+    inputBorder: '#3c1626',
+    divider: 'rgba(236,72,153,0.08)',
+    statusBarStyle: 'light-content',
+  },
+  GUARDIAN: {
+    bg: '#0a1019',
+    surface: '#0f1929',
+    primary: '#3b82f6',
+    highlight: '#93c5fd',
+    bevel: '#1e40af',
+    text: '#dbeafe',
+    textSecondary: '#60a5fa',
+    textMuted: '#3b82f6',
+    inputBg: 'rgba(59,130,246,0.06)',
+    inputBorder: '#1e3a5f',
+    divider: 'rgba(59,130,246,0.08)',
+    statusBarStyle: 'light-content',
+  },
+  PROFILER: {
+    bg: '#061209',
+    surface: '#0d1f15',
+    primary: '#10b981',
+    highlight: '#6ee7b7',
+    bevel: '#065f46',
+    text: '#ecfdf5',
+    textSecondary: '#6ee7b7',
+    textMuted: '#059669',
+    inputBg: 'rgba(16,185,129,0.06)',
+    inputBorder: '#0f453f',
+    divider: 'rgba(16,185,129,0.08)',
+    statusBarStyle: 'light-content',
+  },
+  BOUNTY_HUNTER: {
+    bg: '#140a01',
+    surface: '#1f1208',
+    primary: '#ff7f00',
+    highlight: '#fb923c',
+    bevel: '#7c2d12',
+    text: '#fed7aa',
+    textSecondary: '#fb923c',
+    textMuted: '#ea580c',
+    inputBg: 'rgba(255,127,0,0.06)',
+    inputBorder: '#3b2416',
+    divider: 'rgba(255,127,0,0.08)',
+    statusBarStyle: 'light-content',
+  },
+  MOLE: {
+    bg: '#1a0a0a',
+    surface: '#2a1010',
+    primary: '#dc2626',
+    highlight: '#fca5a5',
+    bevel: '#7f1d1d',
+    text: '#fee2e2',
+    textSecondary: '#fca5a5',
+    textMuted: '#991b1b',
+    inputBg: 'rgba(220,38,38,0.06)',
+    inputBorder: '#3b1515',
+    divider: 'rgba(220,38,38,0.08)',
+    statusBarStyle: 'light-content',
+  },
 };
 
 export function getTheme(mode: ThemeMode = 'light'): AppTheme {
@@ -266,6 +510,7 @@ export function getTheme(mode: ThemeMode = 'light'): AppTheme {
       inputBorder: lobby.inputBorder,
       roles,
     },
+    shadows: sharedTokens.shadows,
     ...sharedTokens,
   };
 }
