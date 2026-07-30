@@ -30,6 +30,7 @@ export const AnimatedClueCard: React.FC<AnimatedClueCardProps> = ({
   useEffect(() => {
     if (isRevealing) {
       const delay = index * 200; // Stagger reveals
+      const textLength = clue.text.length;
 
       setTimeout(() => {
         // Slide in from bottom + fade
@@ -49,8 +50,8 @@ export const AnimatedClueCard: React.FC<AnimatedClueCardProps> = ({
         // Typewriter effect for text
         setTimeout(() => {
           Animated.timing(typewriterAnim, {
-            toValue: clue.text.length,
-            duration: clue.text.length * 25,
+            toValue: textLength,
+            duration: textLength * 25,
             useNativeDriver: false,
           }).start(() => {
             onAnimationComplete?.();
@@ -58,7 +59,7 @@ export const AnimatedClueCard: React.FC<AnimatedClueCardProps> = ({
         }, 100);
       }, delay);
     }
-  }, [isRevealing, index]);
+  }, [isRevealing, index, clue.text.length, slideAnim, opacityAnim, typewriterAnim, onAnimationComplete]);
 
   const displayedText = typewriterAnim.interpolate({
     inputRange: [0, clue.text.length],

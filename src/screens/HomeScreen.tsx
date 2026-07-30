@@ -10,9 +10,11 @@ import { RulebookScreen } from './RulebookScreen';
 
 interface HomeScreenProps {
   onStartNewGame: () => void;
+  onShowAchievements?: () => void;
+  onShowLeaderboard?: () => void;
 }
 
-export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartNewGame }) => {
+export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartNewGame, onShowAchievements, onShowLeaderboard }) => {
   const { appTheme } = useAppTheme();
   const [showSettings, setShowSettings] = useState(false);
   const [showRulebook, setShowRulebook] = useState(false);
@@ -63,15 +65,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartNewGame }) => {
             style={styles.menuBtn}
           />
           <Button
-            title="⚙️ SETTINGS"
-            variant="primary"
-            onPress={() => setShowSettings(true)}
-            style={styles.menuBtn}
-          />
-          <Button
             title="📖 HOW TO PLAY"
             variant="secondary"
             onPress={() => setShowRulebook(true)}
+            style={styles.menuBtn}
+          />
+          <Button
+            title="🏅 ACHIEVEMENTS"
+            variant="secondary"
+            onPress={onShowAchievements}
+            style={styles.menuBtn}
+          />
+          <Button
+            title="🎯 LEADERBOARD"
+            variant="secondary"
+            onPress={onShowLeaderboard}
+            style={styles.menuBtn}
+          />
+          <Button
+            title="⚙️ SETTINGS"
+            variant="primary"
+            onPress={() => setShowSettings(true)}
             style={styles.menuBtn}
           />
           <Button

@@ -97,6 +97,7 @@ export interface GameSettings {
   complexity: 'SIMPLE' | 'ADVANCED';
   themeMode?: 'light' | 'dark';
   selectedGameMode: GameMode;
+  selectedMap?: string; // e.g., 'luxury_penthouse', 'casino'
   // Custom mode options
   numThieves?: number;
   allowRecruitment?: boolean;

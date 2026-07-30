@@ -51,7 +51,7 @@ export const AnimatedVotingCard: React.FC<AnimatedVotingCardProps> = ({
         }),
       ]),
     ]).start();
-  }, []);
+  }, [index, scaleAnim, opacityAnim]);
 
   useEffect(() => {
     if (isSelected) {
@@ -73,7 +73,7 @@ export const AnimatedVotingCard: React.FC<AnimatedVotingCardProps> = ({
     } else {
       pulseAnim.setValue(1);
     }
-  }, [isSelected]);
+  }, [isSelected, pulseAnim]);
 
   return (
     <Animated.View

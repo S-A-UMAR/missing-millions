@@ -73,6 +73,8 @@ export const assignRoles = (players: Player[], gameSettings: GameSettings): Reco
   const shuffledPlayers = [...players].sort(() => Math.random() - 0.5);
 
   const numThieves = gameSettings.numThieves || 1;
+  const extendedRoles: Role[] = ['INFORMANT', 'DECOY', 'GUARDIAN', 'PROFILER', 'BOUNTY_HUNTER', 'MOLE'];
+  let extendedRoleIndex = 0;
 
   // Assign thieves first
   const thiefIds: string[] = [];
@@ -94,6 +96,16 @@ export const assignRoles = (players: Player[], gameSettings: GameSettings): Reco
   if (gameSettings.selectedGameMode === 'MASTERMIND' && roleIndex < shuffledPlayers.length) {
     roles[shuffledPlayers[roleIndex].id] = 'MASTERMIND';
     roleIndex++;
+  }
+
+  // Assign extended roles for games with 6+ players
+  const isExtendedMode = players.length >= 6 && gameSettings.selectedGameMode === 'EXTENDED';
+  if (isExtendedMode) {
+    while (roleIndex < shuffledPlayers.length && extendedRoleIndex < extendedRoles.length) {
+      roles[shuffledPlayers[roleIndex].id] = extendedRoles[extendedRoleIndex];
+      roleIndex++;
+      extendedRoleIndex++;
+    }
   }
 
   // Assign rest as innocent
