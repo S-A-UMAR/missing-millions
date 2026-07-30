@@ -24,7 +24,18 @@ export type GameMode =
   | 'HARDCORE_DETECTIVE'
   | 'CUSTOM';
 
-export type Role = 'THIEF' | 'DETECTIVE' | 'WITNESS' | 'INNOCENT' | 'MASTERMIND';
+export type Role =
+  | 'THIEF'
+  | 'DETECTIVE'
+  | 'WITNESS'
+  | 'INNOCENT'
+  | 'MASTERMIND'
+  | 'INFORMANT'
+  | 'DECOY'
+  | 'GUARDIAN'
+  | 'PROFILER'
+  | 'BOUNTY_HUNTER'
+  | 'MOLE';
 
 export type ThiefAction =
   | 'STEAL'

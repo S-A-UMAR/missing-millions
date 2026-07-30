@@ -10,4 +10,5 @@ export const mmkvKeys = {
   SETTINGS: 'game_settings',
   PLAYERS: 'saved_players',
   HIGH_SCORES: 'high_scores',
+  playerStats: 'player_stats',
 };
